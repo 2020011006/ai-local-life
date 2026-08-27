@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17271f">
+  <meta name="description" content="邻里集商家管理中心：维护商家资料并即时同步到前台和 AI。">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/admin/admin.css">
+  <title>商家管理中心 · 邻里集</title>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="返回邻里集首页"><span class="brand-mark">邻</span><span><strong>邻里集</strong><small>MERCHANT STUDIO</small></span></a>
+    <nav aria-label="管理导航">
+      <a class="active" href="#merchants"><i>商</i><span>商家管理</span></a>
+      <a href="/#offers"><i>券</i><span>前台优惠</span></a>
+      <a href="/" target="_blank"><i>览</i><span>查看用户端</span></a>
+    </nav>
+    <div class="sidebar-note"><span>✦</span><p>商家保存成功后，前台和 AI 会立即读取最新资料，无需训练模型。</p></div>
+    <div class="sidebar-footer"><span class="online-dot"></span><span>服务运行中</span></div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div><p class="breadcrumb">邻里集 / 运营管理</p><h1>商家管理</h1></div>
+      <div class="top-actions"><label class="key-field"><span>管理口令</span><input id="adminKeyInput" type="password" autocomplete="current-password" placeholder="请输入管理口令"><button id="toggleKeyButton" type="button" aria-label="显示或隐藏口令">显示</button></label><button class="primary-button" id="newMerchantButton" type="button"><span>＋</span> 新增商家</button></div>
+    </header>
+
+    <section class="metrics" aria-label="商家统计">
+      <article><small>商家总数</small><strong id="merchantMetric">—</strong><span>MERCHANTS</span></article>
+      <article><small>经营分类</small><strong id="categoryMetric">—</strong><span>CATEGORIES</span></article>
+      <article><small>资料完整度</small><strong id="completionMetric">—</strong><span>PROFILE HEALTH</span></article>
+      <article class="ai-metric"><small>AI 数据同步</small><strong><i></i> 实时</strong><span>LIVE TOOL DATA</span></article>
+    </section>
+
+    <section class="workspace" id="merchants">
+      <div class="workspace-head">
+        <div><p class="eyebrow">MERCHANT DIRECTORY</p><h2>商家档案</h2></div>
+        <div class="list-tools"><label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="搜索名称、分类或地址"></label><select id="categorySelect" aria-label="按分类筛选"><option value="">全部分类</option></select></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>商家</th><th>分类</th><th>联系方式</th><th>营业时间</th><th>店内优惠</th><th><span class="sr-only">操作</span></th></tr></thead>
+          <tbody id="merchantTableBody">
+            <tr class="loading-row"><td colspan="6"><span class="loader"></span> 正在读取商家资料…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="empty-state" id="emptyState" hidden><span>空</span><h3>没有找到商家</h3><p>调整搜索条件，或创建第一家符合条件的商家。</p></div>
+    </section>
+  </main>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="merchant-drawer" id="merchantDrawer" aria-hidden="true" aria-labelledby="drawerTitle">
+    <header><div><p class="eyebrow" id="drawerEyebrow">NEW MERCHANT</p><h2 id="drawerTitle">新增商家</h2></div><button class="close-button" id="closeDrawerButton" type="button" aria-label="关闭表单">×</button></header>
+    <form id="merchantForm" novalidate>
+      <input id="merchantId" type="hidden">
+      <div class="form-section"><h3><span>01</span> 基本信息</h3><div class="form-grid">
+        <label class="field wide"><span>商家名称 *</span><input id="nameInput" name="name" maxlength="100" required placeholder="例如：梧桐面包房"><small data-error-for="name"></small></label>
+        <label class="field"><span>经营分类 *</span><input id="categoryInput" name="category" maxlength="50" required list="categoryOptions" placeholder="例如：烘焙甜品"><small data-error-for="category"></small></label>
+        <label class="field"><span>联系电话</span><input id="phoneInput" name="phone" maxlength="30" placeholder="例如：021-55550008"><small data-error-for="phone"></small></label>
+        <label class="field wide"><span>详细地址 *</span><input id="addressInput" name="address" maxlength="255" required placeholder="省市区、道路与门牌号"><small data-error-for="address"></small></label>
+        <label class="field wide"><span>营业时间</span><input id="openHoursInput" name="openHours" maxlength="100" placeholder="例如：09:00-21:30"><small data-error-for="openHours"></small></label>
+      </div></div>
+      <div class="form-section"><h3><span>02</span> 对外展示</h3><div class="form-grid">
+        <label class="field wide"><span>商家介绍</span><textarea id="descriptionInput" name="description" maxlength="1000" rows="4" placeholder="介绍特色、环境与适合场景"></textarea><small data-error-for="description"></small></label>
+        <label class="field wide"><span>店内优惠</span><textarea id="promotionInput" name="promotion" maxlength="500" rows="3" placeholder="例如：工作日第二杯半价；新用户立减10元"></textarea><small data-error-for="promotion"></small></label>
+      </div></div>
+      <div class="ai-sync-note"><span>✦</span><div><strong>保存后自动同步 AI</strong><p>新商家会立即写入布隆过滤器。Qwen 下次调用工具时即可检索，无需重新训练或重启。</p></div></div>
+      <footer><button class="secondary-button" id="cancelButton" type="button">取消</button><button class="primary-button save-button" id="saveMerchantButton" type="submit"><span>保存商家</span><i class="button-loader"></i></button></footer>
+    </form>
+  </aside>
+
+  <datalist id="categoryOptions"></datalist>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <script src="/admin/admin.js" defer></script>
+</body>
+</html>

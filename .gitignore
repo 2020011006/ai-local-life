@@ -1,0 +1,8 @@
+target/
+.m2/
+.idea/
+.run/
+*.iml
+*.log
+.env
+logs/

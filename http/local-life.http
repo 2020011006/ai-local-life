@@ -1,0 +1,79 @@
+@baseUrl = http://localhost:8080
+@userId = 10001
+@conversationId = idea-demo-1
+@adminKey = local-life-admin
+
+### 健康检查
+GET {{baseUrl}}/actuator/health
+
+### 查询全部商家
+GET {{baseUrl}}/api/v1/merchants
+
+### 查询商家详情（二级缓存链路）
+GET {{baseUrl}}/api/v1/merchants/1
+
+### 查询秒杀券
+GET {{baseUrl}}/api/v1/vouchers?merchantId=1
+
+### 秒杀下单（复制响应中的 orderId 到下一个请求）
+POST {{baseUrl}}/api/v1/vouchers/1001/seckill
+X-User-Id: {{userId}}
+
+### 查询异步订单
+@orderId = 1
+GET {{baseUrl}}/api/v1/orders/{{orderId}}
+X-User-Id: {{userId}}
+
+### 客服第一轮：指定商家
+POST {{baseUrl}}/api/v1/chat
+Content-Type: application/json; charset=utf-8
+X-User-Id: {{userId}}
+
+{
+  "conversationId": "{{conversationId}}",
+  "message": "云巷咖啡有什么优惠？"
+}
+
+### 客服第二轮：验证上下文
+POST {{baseUrl}}/api/v1/chat
+Content-Type: application/json; charset=utf-8
+X-User-Id: {{userId}}
+
+{
+  "conversationId": "{{conversationId}}",
+  "message": "它几点关门？"
+}
+
+### 清除当前用户的客服会话
+DELETE {{baseUrl}}/api/v1/chat/{{conversationId}}
+X-User-Id: {{userId}}
+
+### 更新商家并验证缓存失效
+PUT {{baseUrl}}/api/v1/merchants/1
+Content-Type: application/json; charset=utf-8
+X-Admin-Key: {{adminKey}}
+
+{
+  "name": "云巷咖啡",
+  "category": "咖啡甜品",
+  "address": "上海市静安区愚园路108号",
+  "phone": "021-55550001",
+  "description": "安静的社区咖啡馆，提供手冲咖啡和现烤甜点。",
+  "promotion": "工作日第二杯半价；新用户到店立减10元。",
+  "openHours": "08:00-22:00"
+}
+
+### 新增商家（保存后前台和 AI 可立即查询）
+POST {{baseUrl}}/api/v1/merchants
+Content-Type: application/json; charset=utf-8
+X-Admin-Key: {{adminKey}}
+
+{
+  "name": "梧桐面包房",
+  "category": "烘焙甜品",
+  "address": "上海市静安区武定路88号",
+  "phone": "021-55550088",
+  "description": "社区手作面包房，每日现烤欧包与可颂。",
+  "promotion": "每晚20点后指定面包八折。",
+  "openHours": "07:30-21:30"
+}

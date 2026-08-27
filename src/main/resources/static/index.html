@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f3ea">
+  <meta name="description" content="邻里集 AI 本地生活服务平台：发现附近好店、限时优惠与智能生活助手。">
+  <link rel="icon" href="data:,">
+  <title>邻里集 · AI 本地生活</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="邻里集首页">
+      <span class="brand-mark">邻</span>
+      <span><strong>邻里集</strong><small>AI LOCAL LIFE</small></span>
+    </a>
+    <nav aria-label="主要导航">
+      <a href="#discover">发现好店</a>
+      <a href="#offers">限时优惠</a>
+      <a href="/admin/">商家管理</a>
+      <button class="nav-ai" id="openChatButton" type="button">问问 AI <span>↗</span></button>
+    </nav>
+    <div class="user-chip" title="演示用户身份">
+      <span class="status-dot"></span>
+      <label for="userIdInput">用户</label>
+      <input id="userIdInput" inputmode="numeric" value="10001" aria-label="用户 ID">
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> 让城市生活更有温度</p>
+        <h1 id="heroTitle">发现附近的<br><em>好味道，好生活。</em></h1>
+        <p class="hero-intro">从一杯手冲咖啡到一场酣畅训练，邻里集为你连接真正值得去的地方。AI 助手随时帮你查地址、问优惠、做选择。</p>
+        <div class="hero-actions">
+          <a class="primary-action" href="#discover">开始探索 <span>↓</span></a>
+          <button class="text-action" id="heroChatButton" type="button"><i>✦</i> 让 AI 帮我推荐</button>
+        </div>
+        <dl class="hero-stats">
+          <div><dt id="merchantCount">—</dt><dd>精选商家</dd></div>
+          <div><dt id="offerCount">—</dt><dd>限时优惠</dd></div>
+          <div><dt>24h</dt><dd>智能陪伴</dd></div>
+        </dl>
+      </div>
+      <div class="hero-visual" aria-label="本地生活精选">
+        <div class="visual-frame">
+          <div class="visual-topline"><span>THIS WEEK'S PICK</span><span>01 / 03</span></div>
+          <div class="coffee-art" role="img" aria-label="一杯温暖的咖啡插画">
+            <span class="steam steam-a"></span><span class="steam steam-b"></span>
+            <div class="cup"><div class="coffee"></div><div class="latte">⌁</div></div>
+            <div class="saucer"></div>
+            <span class="bean bean-a"></span><span class="bean bean-b"></span><span class="bean bean-c"></span>
+          </div>
+          <div class="visual-caption">
+            <div><small>今日灵感</small><strong>慢下来，喝杯好咖啡</strong></div>
+            <span class="round-arrow">↗</span>
+          </div>
+        </div>
+        <div class="floating-note"><span>✦</span><div><small>AI 精选</small><strong>懂你的附近好店</strong></div></div>
+      </div>
+    </section>
+
+    <section class="discover section-shell" id="discover" aria-labelledby="discoverTitle">
+      <div class="section-heading">
+        <div><p class="eyebrow"><span></span> NEARBY DISCOVERY</p><h2 id="discoverTitle">附近值得去</h2></div>
+        <p>真实信息，恰到好处的推荐。<br>每一家都来自平台商家数据。</p>
+      </div>
+      <div class="filter-row" id="categoryFilters" aria-label="商家分类筛选">
+        <button class="filter active" data-category="">全部</button>
+      </div>
+      <div class="merchant-grid" id="merchantGrid" aria-live="polite">
+        <article class="merchant-card skeleton-card"></article>
+        <article class="merchant-card skeleton-card"></article>
+        <article class="merchant-card skeleton-card"></article>
+      </div>
+    </section>
+
+    <section class="offers section-shell" id="offers" aria-labelledby="offersTitle">
+      <div class="section-heading compact">
+        <div><p class="eyebrow light"><span></span> LIMITED OFFERS</p><h2 id="offersTitle">今天，值得出发</h2></div>
+        <p>真实库存 · 异步排队 · 一人一单</p>
+      </div>
+      <div class="voucher-list" id="voucherList"><div class="offer-placeholder">优惠正在抵达…</div></div>
+    </section>
+
+    <section class="ai-invite section-shell">
+      <div>
+        <p class="eyebrow"><span></span> AI CONCIERGE</p>
+        <h2>不知道选哪家？<br><em>交给邻里 AI。</em></h2>
+      </div>
+      <div class="invite-copy"><p>问地址、查营业时间、找优惠，或只是说说你今天想做什么。它会基于平台真实数据回答，不凭空推荐。</p><button id="inviteChatButton" class="primary-action dark" type="button">开始对话 <span>↗</span></button></div>
+    </section>
+  </main>
+
+  <footer><div class="brand footer-brand"><span class="brand-mark">邻</span><span><strong>邻里集</strong><small>AI LOCAL LIFE</small></span></div><p>让技术回到生活，让附近重新被看见。</p><small>SPRING BOOT · REDIS · ROCKETMQ · QWEN</small></footer>
+
+  <div class="chat-backdrop" id="chatBackdrop"></div>
+  <aside class="chat-panel" id="chatPanel" aria-hidden="true" aria-labelledby="chatTitle">
+    <header class="chat-header">
+      <div><span class="ai-orb">✦</span><div><h2 id="chatTitle">邻里 AI</h2><p><span class="status-dot"></span> 在线 · 基于真实商家数据</p></div></div>
+      <button id="closeChatButton" class="icon-button" type="button" aria-label="关闭对话">×</button>
+    </header>
+    <div class="chat-messages" id="chatMessages" aria-live="polite">
+      <div class="message assistant"><span class="message-avatar">邻</span><div><p>你好，我是邻里 AI。可以帮你查附近商家、营业时间和优惠。今天想去哪里逛逛？</p><time>现在</time></div></div>
+    </div>
+    <div class="quick-prompts" id="quickPrompts">
+      <button type="button">有哪些商家？</button><button type="button">推荐一家咖啡店</button><button type="button">现在有什么优惠？</button>
+    </div>
+    <form class="chat-composer" id="chatForm">
+      <textarea id="chatInput" rows="1" maxlength="2000" placeholder="问问附近有什么好去处…" aria-label="发送给邻里 AI 的消息"></textarea>
+      <button type="submit" id="sendChatButton" aria-label="发送消息">↑</button>
+    </form>
+    <button class="clear-chat" id="clearChatButton" type="button">清空本次对话</button>
+  </aside>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

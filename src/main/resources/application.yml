@@ -1,0 +1,48 @@
+spring:
+  application:
+    name: ai-local-life
+  profiles:
+    default: dev
+  jackson:
+    default-property-inclusion: non_null
+    time-zone: Asia/Shanghai
+
+server:
+  port: 8080
+  shutdown: graceful
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+
+app:
+  admin:
+    key: ${ADMIN_KEY:local-life-admin}
+  cache:
+    logical-ttl: 10m
+    physical-ttl: 2h
+    null-ttl: 2m
+    maximum-size: 10000
+  seckill:
+    topic: local-life-seckill-order
+    consumer-group: local-life-order-consumer
+  ai:
+    model-name: qwen-plus
+    memory-ttl: 24h
+    max-messages: 20
